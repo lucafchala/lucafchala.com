@@ -27,7 +27,7 @@ jobs:
     # job until GitHub's 6 h default instead of failing.
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
