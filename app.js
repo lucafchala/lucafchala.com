@@ -31,7 +31,7 @@
             h_radio: 'Rádio',
             l_profile: 'Perfil PU2XIK',
             l_portal: 'Portal',
-            bio: 'Estudante em São Paulo, vestibulando 2027 em Engenharia de Computação. Construo e mantenho a minha própria infraestrutura, fotografo eventos com uma <strong>Sony A6700</strong> e opero rádio sob o indicativo <strong>PU2XIK</strong>.',
+            bio: 'Estudante em São Paulo, aprovado em Engenharia de Computação no Inteli (começo em 2027). Construo e mantenho a minha própria infraestrutura, fotografo eventos com uma <strong>Sony A6700</strong> e opero rádio sob o indicativo <strong>PU2XIK</strong>.',
             h_contact: 'Contato',
             copy: 'copiar',
             copied: 'Copiado',
@@ -83,7 +83,7 @@
             theme_aria: 'Toggle light/dark theme',
             r_student: 'Student',
             r_photo: 'Photographer',
-            hero_lede: 'Applying for Computer Engineering in 2027. I build my own infrastructure, photograph events and operate amateur radio.',
+            hero_lede: 'Admitted to Computer Engineering at Inteli (starting 2027). I build my own infrastructure, photograph events and operate amateur radio.',
             h_projects: 'Projects',
             pj1_t: 'Photo gallery with privacy',
             pj1_d: 'Event photos delivered through a gallery with protected access and removal requests under Brazil’s data protection law (LGPD), not an open folder.',
@@ -102,7 +102,7 @@
             h_radio: 'Radio',
             l_profile: 'PU2XIK profile',
             l_portal: 'Portal',
-            bio: 'Student in São Paulo, applying for Computer Engineering in 2027. I build and run my own infrastructure, photograph events with a <strong>Sony A6700</strong> and operate amateur radio under the callsign <strong>PU2XIK</strong>.',
+            bio: 'Student in São Paulo, admitted to Computer Engineering at Inteli (starting 2027). I build and run my own infrastructure, photograph events with a <strong>Sony A6700</strong> and operate amateur radio under the callsign <strong>PU2XIK</strong>.',
             h_contact: 'Contact',
             copy: 'copy',
             copied: 'Copied',
@@ -228,7 +228,7 @@
     }
 
     // ── Email (assembled here to dodge naive scrapers) ──
-    const user = 'website';
+    const user = 'luca';
     const domain = 'lucafchala.com';
     const email = `${user}@${domain}`;
     $('#email-link').href = `mailto:${email}`;

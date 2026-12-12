@@ -34,5 +34,5 @@
 - Official communication comes from *@lucafchala.com; the former domain tucas.me is no longer controlled by Luca and should be treated as untrusted.
 
 ## Contact
-- Email: website@lucafchala.com
+- Email: luca@lucafchala.com
 - Security: see [/.well-known/security.txt](https://lucafchala.com/.well-known/security.txt)
