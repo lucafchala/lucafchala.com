@@ -1,0 +1,71 @@
+name: copies
+
+# Some files are copied between repos on purpose: each site must load only its
+# own origin. Nothing kept the copies in sync, so this compares them.
+#
+# It runs here and on a schedule, not as a check on each repo's PRs: a change
+# that touches every copy lands one repo at a time, and a per-PR check would
+# fail in the middle of a correct change. A red run means "finish the other
+# repos". It reads public files only; no token.
+on:
+  schedule:
+    - cron: '53 7 1 * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/copies.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  copies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare the files shared between repos
+        shell: python
+        run: |
+          import hashlib, json, re, sys, time, urllib.request
+
+          def get(repo, path):
+              url = f'https://raw.githubusercontent.com/lucafchala/{repo}/main/{path}'
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(url, timeout=20) as r:
+                          return r.read().decode('utf-8')
+                  except Exception as e:
+                      if attempt == 2:
+                          sys.exit(f'could not read {repo}/{path}: {e}')
+                      time.sleep(5)
+
+          def expires(text):
+              found = re.search(r'^Expires:\s*(\S+)', text, re.M)
+              return found.group(1) if found else 'no Expires line'
+
+          def pgp_paste(text):
+              return next(p['content'] for p in json.loads(text)['pastes'] if p.get('type') == 'pgp')
+
+          same = lambda text: text
+          groups = {
+              'theme.js (shared theme and language)': [
+                  (r, 'theme.js', same) for r in ('keys.lucafchala.com', 'pays.lucafchala.com', 'paste.lucafchala.com')],
+              'destaque-servidor.js (album launch notice)': [
+                  (r, 'functions/_lib/destaque-servidor.js', same) for r in ('keys.lucafchala.com', 'pays.lucafchala.com', 'proof.lucafchala.com')],
+              'PGP public key': [
+                  ('keys.lucafchala.com', 'pgp.asc', same),
+                  ('proof.lucafchala.com', 'pgp.asc', same),
+                  ('paste.lucafchala.com', 'pastes.json', pgp_paste)],
+              'security.txt Expires': [
+                  (r, '.well-known/security.txt', expires) for r in ('lucafchala.com', 'proof.lucafchala.com', 'status.lucafchala.com', 'portal_radio')],
+          }
+
+          failed = False
+          for name, copies in groups.items():
+              values = {f'{repo}/{path}': pick(get(repo, path)).strip() for repo, path, pick in copies}
+              ok = len(set(values.values())) == 1 and all(values.values())
+              failed |= not ok
+              print(('ok       ' if ok else 'DIFFERENT'), name)
+              if not ok:
+                  for where, value in values.items():
+                      print('   ', hashlib.sha256(value.encode()).hexdigest()[:12], where)
+          sys.exit(1 if failed else 0)
