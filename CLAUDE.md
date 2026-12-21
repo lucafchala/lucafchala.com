@@ -5,7 +5,7 @@ Personal website for Luca F. Chala and hub of the `*.lucafchala.com` ecosystem. 
 ## Structure
 
 ```
-index.html          # Landing page markup (omg.lol-style link board): intro (name, tagline, bio, email), Projetos (3 entries + the AI-honesty sentence), the link board (Fotografia, Rádio, Contato, Mais, Galerias recentes), Ecossistema tiles, footer with verification links
+index.html          # Landing page markup (omg.lol-style link board): intro (name, tagline, bio, email), Projetos (4 entries + the AI-honesty sentence), the link board (Fotografia, Rádio, Contato, Mais, Galerias recentes), Ecossistema tiles, footer with verification links
 style.css           # All homepage styles
 app.js              # All homepage behaviour (i18n, palette, clock, copy, easter eggs, WebMCP)
 theme.js            # Sync <head> script: applies the theme before first paint
@@ -32,7 +32,7 @@ todo.md             # Open follow-ups (also tracked as GitHub issues)
 - **For recruiters, and the hub of the system:** the first screen says who Luca is and how to reach him (bio + email); projects come next; the link board and the ecosystem tiles connect every subdomain. Not a dashboard: no live panels, status dots or uptime numbers (the owner rejected an "Agora" panel as a "me dash").
 - **Phone first, every section open:** the base CSS is the phone layout and the media queries only add columns (640 / 720 px). Sections are `<section class="block" id>` with an `<h2 class="label">`; there is no accordion, so `#hash` links (`#projetos`, `#fotografia`, `#radio`, `#contato`, `#ecossistema`) work natively. The palette groups links by that `<h2>` and labels each by its `.t` child; give new link components a `.t`. Check every UI change at 390 px and 1440 px, in both themes.
 - **Command palette:** `/` or ⌘K/Ctrl+K opens a `<dialog>` built automatically from every link inside `main section[id]` and the footer. New links show up in it for free. `T` toggles theme, `L` toggles language.
-- **Honesty about AI** (`ai_note` in Projetos): the code of the current projects is written with Claude; requirements, architecture, review, decisions and operation are the owner's. Keep that sentence. Don't add facts that aren't verified (FIAP stays a TODO until confirmed).
+- **Honesty about AI** (`ai_note` in Projetos): the code of the current projects is written with Claude; requirements, architecture, review, decisions and operation are the owner's. Keep that sentence. Don't add facts that aren't verified.
 - **Contact:** the email (with copy) sits under the bio; LinkedIn, GitHub, WhatsApp, Signal and SimpleX are in the board's Contato group; Spotify, short links and the Pix donation in Mais; Instagram in Fotografia.
 - **Shortcuts** aren't printed on the page: `?` shows a toast with them and the search button has a title.
 - **Recent galleries** (the board's "Galerias recentes", `loadGalleries` in `app.js`) update themselves:
