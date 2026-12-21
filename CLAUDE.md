@@ -81,4 +81,5 @@ Push to `main` → Cloudflare Pages deploys automatically. No build command. CI:
 - `smoke-test.yml` runs on push to `main`, daily, and on demand:
   - it waits for the deploy by hashing a changed static file; for an HTML-only push it waits until the page serves a line the push added (whole HTML can't be compared: the zone rewrites it);
   - then it checks the key routes, the CSP header, `/instagram` and `/pgp`, the 404, and `security.txt` expiry.
+- `copies.yml` runs monthly and on demand. It compares the files copied between repos (`theme.js`, `destaque-servidor.js`, the PGP key, the `security.txt` date) and turns red when they differ. The fix is to finish the change in the other repos, not to edit the check.
 - `checks.yml` runs monthly too, so an expiring `security.txt` turns CI red. Renew it here, in proof, status and portal_radio together (same `Expires`).
