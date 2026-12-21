@@ -217,6 +217,11 @@
         if (mq.addEventListener) mq.addEventListener('change', follow);
     }
 
+    // ── Footer year ──
+    // The markup holds the year of the last edit; a visitor in January sees the right one.
+    // Never below it: a device with a wrong clock would show an old year.
+    $('#ano').textContent = String(Math.max(new Date().getFullYear(), Number($('#ano').textContent)));
+
     // ── Toast + clipboard ──
     let toastTimer;
     function toast(msg) {
