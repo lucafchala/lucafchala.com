@@ -84,7 +84,7 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
     - that `security.txt` has at least 30 days left.
 
     It used to trigger on `deployment_status`, which Pages never sends, so it never ran.
-  - `checks.yml` also runs monthly: its `security.txt` step fails when `Expires` is less than 30 days away. The same step exists in proof.lucafchala.com and status.lucafchala.com; renew all three together.
+  - `checks.yml` also runs monthly: its `security.txt` step fails when `Expires` is less than 30 days away. The same step exists in proof.lucafchala.com, status.lucafchala.com and portal_radio; renew all four together.
 - **Consumes:** nothing third‑party. Fonts are self‑hosted in `fonts/`. Cloudflare Web Analytics is a **manual snippet in `index.html`** (home only; the zone's automatic injection is off), allowed by the CSP.
 - **Exposes:** the landing page (`/`), the short links in `_redirects` (e.g. `/instagram`, `/pgp`), the `/status` redirect, and the shared `404`.
 
