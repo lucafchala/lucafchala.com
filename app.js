@@ -4,7 +4,7 @@
     const i18n = {
         pt: {
             doc_title: 'Luca F. Chala · Estudante, projetos, fotografia e rádio',
-            brand_aria: 'Luca F. Chala: início',
+            brand_aria: 'lucafchala.com: início',
             skip: 'Pular para o conteúdo',
             newtab: '(abre em nova aba)',
             search_aria: 'Buscar links e ações',
@@ -79,7 +79,7 @@
         },
         en: {
             doc_title: 'Luca F. Chala · Student, projects, photography and radio',
-            brand_aria: 'Luca F. Chala: home',
+            brand_aria: 'lucafchala.com: home',
             skip: 'Skip to content',
             newtab: '(opens in a new tab)',
             search_aria: 'Search links and actions',
