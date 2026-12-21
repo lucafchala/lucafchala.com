@@ -23,7 +23,7 @@ todo.md             # Open follow-ups (also tracked as GitHub issues)
 
 ## Key facts
 
-- **Look (owner's choice):** the omg.lol-era design, modernized — Cormorant Garamond for the name, bio and project titles, JetBrains Mono for the rest, the ecosystem's shared tokens (README → Design system: `#0d0c0a` / `#f4efe6`, amber `#c08030` / `#8a5712`), a board of bordered link groups. No grain, gradients or glows. The owner tried and rejected a fotos-style (Inter) homepage; don't bring it back. The dark/light toggle only flips `data-theme`.
+- **Look (owner's choice):** the omg.lol-era design, modernized — Cormorant Garamond for the name, bio and project titles, JetBrains Mono for the rest, the homepage's own tokens (`#0d0c0a` / `#f4efe6`, amber `#c08030` / `#8a5712`; the sibling sites use the fotos look, see README → Design system), a board of bordered link groups. No grain, gradients or glows. The owner tried and rejected a fotos-style (Inter) homepage; don't bring it back. The dark/light toggle only flips `data-theme`.
 
 - **No framework, no build tool.** Pure HTML, CSS, vanilla JS. Edit and push.
 - **HTML / CSS / JS are separate files.** Keep them that way: markup in `index.html`, styles in `style.css`, behaviour in `app.js`. The JSON‑LD block in `<head>` is the only inline `<script>`; it's data and never executes.
@@ -49,7 +49,7 @@ todo.md             # Open follow-ups (also tracked as GitHub issues)
 
 ## Subdomains (separate repos/deployments)
 
-`fotos` • `radio` • `paste` • `url` • `keys` • `proof` • `pays` • `status` • `restricted` • `dash`. (`now`/`weblog` are discontinued and redirect to `/transferring`.) status.lucafchala.com monitors all of them except `restricted`, plus `rg` and `treino` (its `SERVICES` list is the source of truth).
+`fotos` • `radio` • `paste` • `url` • `keys` • `proof` • `pays` • `status` • `restricted` • `hevy` • `treino` • `rg` • `dash`. (`now`/`weblog` are discontinued and redirect to `/transferring`.) status.lucafchala.com monitors them, except `restricted` (its `SERVICES` list is the source of truth).
 
 ## Content-Security-Policy
 
