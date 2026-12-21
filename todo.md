@@ -14,7 +14,7 @@ Everything open needs the owner: a secret, the private key, a decision, or a das
 - [ ] **fotos** and **t-embed-cc1101-suite** keep their own issue lists.
 
 ## Done ✅
-- 2026-12-21: **year-end cleanup** — CI on `actions/checkout@v7` everywhere; `copies.yml` compares the files shared between repos every month (#38, idea 2); homelab watchdog confirmed live on status (status#64).
+- 2026-12-21: **year-end cleanup** — CI on `actions/checkout@v7` everywhere; `copies.yml` compares the files shared between repos every month (#38, idea 2); homelab watchdog confirmed live on status (status#64). Docs of every repo checked against the code: the design system in the README described the look the sibling sites left in October, and the ecosystem map lacked five deployed projects.
 - 2026-09-27: **ecosystem pass merged** — 9 PRs, one per repo (review guide and production checks: #36). Highlights: fotos stored XSS via event title + IPv6 rate limits per /64 (fotos#191); status latency panel broken since #51, subscribe abuse, watchdog and duplicate-alert fixes (status#54); dash post-login open redirect, save/sync race (dash#34); notice pages off Google Fonts, stale status dots hidden, sturdier smoke-test (#34); landmarks in url/paste/keys/proof/pays.
 - 2026-09-25 (afternoon):
   - **Web Analytics:** site token in, lucafchala.com#29 merged; the beacon is on the homepage only (#18 closed);

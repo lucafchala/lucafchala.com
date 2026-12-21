@@ -32,9 +32,16 @@ Every site is its own GitHub repository and its own Cloudflare deployment; no tw
 | **status.lucafchala.com** | `status.lucafchala.com` | Cloudflare Pages + Pages Functions | Status dashboard with server‑side functional checks and email alerts (Resend + KV/D1) |
 | **portal_radio** | `radio.lucafchala.com` | Cloudflare Workers (static assets) | Amateur‑radio portal: per‑callsign profiles, live APRS, PIX donations |
 | **restricted** | `restricted.lucafchala.com` | Cloudflare Worker + KV | A capture‑the‑flag puzzle with a public leaderboard |
-| **fotos** | `fotos.lucafchala.com` | Cloudflare Worker + KV | Photo galleries with admin dashboard, LGPD removal flow and metrics (own design system) |
+| **fotos** | `fotos.lucafchala.com`, `entrenos2026.com` | Cloudflare Worker + KV, D1 and R2 | Photo galleries with admin dashboard, LGPD removal flow and metrics; it also serves the graduation album at `entrenos2026.com` (own design system) |
+| **Hevy-community-update** | `hevy.lucafchala.com` | Cloudflare Worker (static assets + a `/v1` proxy) | Free tools on top of a Hevy training log; the first one plans deloads |
+| **treino.lucafchala.com** | `treino.lucafchala.com` | Cloudflare Pages (static) | Five‑day training programme with a copy‑to‑Hevy list (`noindex`) |
+| **rg.lucafchala.com** | `rg.lucafchala.com` | Cloudflare Pages + `_worker.js` | ID‑card scanning and sending guides behind a PIN |
+| **homelab-webssh** | — (self‑hosted, Docker) | Fastify + Preact | Web SSH console for the homelab |
+| **homelab-vigia** | — | Cloudflare Worker + cron | Homelab watchdog read by `status` |
 | **spectral-drift** | static | Static page | Generative wave‑interference art (p5.js) with a hidden end‑to‑end‑encrypted P2P chat |
 | **OMG.LOL_transfer** | — (tooling, not deployed) | Node scripts | Migration hub from omg.lol: export scripts, exported content, generated output |
+
+Public repositories outside the ecosystem's design system and monitoring: **t-embed-cc1101-suite** (content library for the LilyGO T‑Embed CC1101), **Edificio-maison-blanche.lucafchala.com** and **pagina-bia** (one‑page sites), **Alemanha-2026** (trip page), and the study projects **hangman**, **Python-cesar-shifter** and **a-calculadora**. **subs.lucafchala-com** is empty: the `subs` app lives in `pays.lucafchala.com`.
 
 `now` and `weblog` were discontinued and redirect to `/transferring`.
 
@@ -74,7 +81,7 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
   - `style.css` — all styles.
 
   The only inline `<script>` is the JSON‑LD data block, which never executes.
-- **CSP:** `script-src 'self'` plus Cloudflare Web Analytics. There are **no hashes to maintain**: every executable script is a file.
+- **CSP:** `script-src 'self'` plus Cloudflare Web Analytics and fotos' album notice (`fotos.lucafchala.com/destaque.js`). There are **no hashes to maintain**: every executable script is a file.
 - **CI** (GitHub Actions):
   - `checks.yml` validates JSON, internal links, and that no inline script or `on*=` handler would be blocked by the CSP.
   - `smoke-test.yml` runs on every push to `main` (after waiting until Cloudflare Pages serves the pushed version of a changed file), daily, and on demand. It requests the key routes and assets and checks:
@@ -85,7 +92,7 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
 
     It used to trigger on `deployment_status`, which Pages never sends, so it never ran.
   - `checks.yml` also runs monthly: its `security.txt` step fails when `Expires` is less than 30 days away. The same step exists in proof.lucafchala.com, status.lucafchala.com and portal_radio; renew all four together.
-- **Consumes:** nothing third‑party. Fonts are self‑hosted in `fonts/`. Cloudflare Web Analytics is a **manual snippet in `index.html`** (home only; the zone's automatic injection is off), allowed by the CSP.
+- **Consumes:** fotos' `/api/recentes` (recent galleries) and `/destaque.js` (album notice). Nothing third‑party besides Web Analytics. Fonts are self‑hosted in `fonts/`. Cloudflare Web Analytics is a **manual snippet in `index.html`** (home only; the zone's automatic injection is off), allowed by the CSP.
 - **Exposes:** the landing page (`/`), the short links in `_redirects` (e.g. `/instagram`, `/pgp`), the `/status` redirect, and the shared `404`.
 
 ---
@@ -132,9 +139,9 @@ Without a saved choice, the theme follows `prefers-color-scheme` and the languag
 | Repo | Env / secrets / bindings |
 |---|---|
 | lucafchala.com, url, paste, keys, proof, pays, spectral-drift | none |
-| dash | `DASH_PASSWORD`, `TURNSTILE_SECRET_KEY`, `GH_PAT` (fine‑grained, Contents read/write on the 4 repos it writes); optional `DASH_KV` (shared login rate limit), `GH_REPOS` (override the repo allowlist). A legacy fallback can keep a PAT in the browser's `localStorage` (`gh_pat`) when `GH_PAT` isn't set |
-| status | `RESEND_API_KEY`, `NOTIFY_TO`, `NOTIFY_FROM`, `STATUS_KV` (KV), optional `STATUS_DB` (D1), Cloudflare API token for quota stats |
-| fotos | `RESEND_API_KEY`, `ADMIN_EMAIL`, `CF_ANALYTICS_TOKEN` (optional), `FOTOS` (KV); `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` for CI |
+| dash | `DASH_PASSWORD`, `TURNSTILE_SECRET_KEY`, `GH_PAT` (fine‑grained, Contents read/write on the 4 repos it writes); optional `DASH_KV` (shared login rate limit), `GH_REPOS` (override the repo allowlist), `CF_ANALYTICS_TOKEN` + `CF_ZONE_ID` (click counts). A legacy fallback can keep a PAT in the browser's `localStorage` (`gh_pat`) when `GH_PAT` isn't set |
+| status | `RESEND_API_KEY`, `NOTIFY_TO`, `NOTIFY_FROM`, `STATUS_KV` (KV), `STATUS_DB` (D1), `CF_API_TOKEN` + `CF_ACCOUNT_ID` for quota stats, `HOMELAB_STATUS_URL`; the full list is in its README |
+| fotos | many (KV, D1, R2, Resend, Drive, signing keys, CI). Its own docs are the source: start at `llms.md` there |
 | restricted | `KV` binding; `CLOUDFLARE_API_TOKEN` for CI |
 | portal_radio | none in‑repo (the live APRS feed is a separate Worker) |
 | OMG.LOL_transfer | `OMG_API_KEY`, `OMG_ADDRESS` (export scripts only) |
@@ -202,7 +209,7 @@ All behaviour is in `404.js`, loaded from `'self'`, so the page needs nothing sp
 ├── status/index.html   # Redirect to status.lucafchala.com
 ├── notice.css          # Styles for those two pages (self-hosted fonts, shared theme)
 ├── robots.txt, sitemap.xml, llms.txt, manifest.json, .well-known/
-├── fonts/              # Self-hosted woff2 (Cormorant Garamond normal+italic, JetBrains Mono), latin, variable, OFL
+├── fonts/              # Self-hosted woff2 (Cormorant Garamond normal+italic, JetBrains Mono; Inter for the notice pages), latin, variable, OFL
 ├── favicon.svg, icon.svg, icon-*.png, apple-touch-icon.png, og.png, og.svg
 ├── todo.md             # Open follow-ups (mirrored as GitHub issues)
 ├── README.md           # This file — apex docs + ecosystem hub + design system
@@ -213,24 +220,30 @@ All behaviour is in `404.js`, loaded from `'self'`, so the page needs nothing sp
 
 ## Design system
 
-The **canonical reference** for the shared visual language used by `lucafchala.com`, `dash`, `url`, `paste`, `keys`, `proof`, `pays` and `status` (and the `pu2xik` profile in `portal_radio`).
+The **canonical reference** for the visual language. Since October 2026 there are **two looks**, and the difference is deliberate:
 
-> `fotos`, `restricted`, `spectral-drift`, and the `portal_radio` landing and other callsign profiles have their **own** palettes and fonts, documented in their READMEs.
+| Look | Who uses it | Fonts | Background / accent (dark) |
+|---|---|---|---|
+| **Homepage** | `lucafchala.com` (and the `pu2xik` profile in `portal_radio`) | Cormorant Garamond + JetBrains Mono | `#0d0c0a` / amber `#c08030` |
+| **Ecosystem** (the fotos look) | `dash`, `url`, `paste`, `keys`, `proof`, `pays`, `status`, the generated 404, and the notice pages here | Inter + JetBrains Mono for code | `#0a0a0a` / gold `#c0a060` |
+
+The homepage tried the ecosystem look in October and went back to its own on 2026‑11‑19 (owner's call). A new subdomain uses the **ecosystem** look.
+
+> `restricted`, `spectral-drift`, and the `portal_radio` landing and other callsign profiles have their **own** palettes and fonts, documented in their READMEs.
 
 ### Fonts
 
-- **Cormorant Garamond** (serif): display — names, titles, large headings, the homepage bio.
-- **JetBrains Mono** (monospace): everything else.
-
-The homepage went back to this pair on 2026-11-19 (it used Inter, in the fotos look, from 2026-10). `fonts/inter-latin-wght-normal.woff2` stays only for the notice pages.
+- **Homepage:** Cormorant Garamond (names, titles, the bio) and JetBrains Mono (everything else).
+- **Ecosystem:** Inter for text and headings, JetBrains Mono for code, keys and paste text. The CSS variables kept their old names: `--serif` and `--mono` both point to Inter there, and the monospace is `--code`.
 
 **Every site self‑hosts them.** Copy `fonts/` (latin subset, variable weight, OFL licences included) and use:
 
 ```css
-@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/fonts/cormorant-garamond-latin.woff2') format('woff2'); }
-@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; font-display: swap; src: url('/fonts/cormorant-garamond-italic-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 300 500; font-display: swap; src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
 ```
+
+(the homepage adds `cormorant-garamond-latin.woff2` and `cormorant-garamond-italic-latin.woff2`, weight `300 700`)
 
 with `font-src 'self'` in the CSP. Don't link Google Fonts: the zone's Cloudflare Fonts feature rewrites those links to same‑origin `/cf-fonts/…` files, which a `font-src https://fonts.gstatic.com` CSP then blocks. That silently broke the fonts on every subdomain until September 2026.
 
@@ -238,17 +251,17 @@ with `font-src 'self'` in the CSP. Don't link Google Fonts: the zone's Cloudflar
 
 Set on `:root` (dark, the default) and overridden under `[data-theme="light"]`:
 
-| Token | Dark | Light | Used for |
-|---|---|---|---|
-| `--bg` | `#0d0c0a` | `#f4efe6` | Page background |
-| `--ctrl-bg` | `#161412` | `#ede8df` | Control backgrounds, cards |
-| `--border` | `#252220` | `#d8d1c4` | Hairline borders, dividers |
-| `--border-strong` | `#3a342d` | `#c4b9a6` | Button and input borders |
-| `--text` | `#e6e1d6` | `#1c1a17` | Primary text |
-| `--muted` | `#948a7c` | `#6b6152` | Secondary text, labels (≥ 4.5:1, WCAG AA) |
-| `--faint` | `#6a6358` | `#9a8f80` | Decorative only; too low‑contrast for text |
-| `--accent` | `#c08030` | `#8a5712` | Amber highlight, links, active state (light value darkened for AA) |
-| `--accent-dim` | `#6a4818` | `#c89050` | Borders and hovers only; not for text |
+| Token | Homepage dark | Homepage light | Ecosystem dark | Ecosystem light | Used for |
+|---|---|---|---|---|---|
+| `--bg` | `#0d0c0a` | `#f4efe6` | `#0a0a0a` | `#f0ece8` | Page background |
+| `--ctrl-bg` | — | — | `#111111` | `#ffffff` | Control backgrounds, cards |
+| `--border` | `#252220` | `#d8d1c4` | `#1c1c1c` | `#ddd9d4` | Hairline borders, dividers |
+| `--border-strong` | `#3a342d` | `#c4b9a6` | `#2e2e2e` | `#c9c4be` | Button and input borders |
+| `--text` | `#e6e1d6` | `#1c1a17` | `#f0ebe5` | `#1a1715` | Primary text |
+| `--muted` | `#948a7c` | `#6b6152` | `#9a948c` | `#5f5852` | Secondary text, labels (≥ 4.5:1, WCAG AA) |
+| `--faint` | `#6a6358` | `#9a8f80` | — | — | Decorative only; too low‑contrast for text |
+| `--accent` | `#c08030` | `#8a5712` | `#c0a060` | `#8a6428` | Highlight, links, active state |
+| `--accent-dim` | `#6a4818` | `#c89050` | `#6b5a35` | `#c7a56d` | Borders and hovers only; not for text |
 
 The status service adds state colors (`--up`, `--degraded`, `--down`) for its badges.
 
@@ -256,7 +269,7 @@ The status service adds state colors (`--up`, `--degraded`, `--down`) for its ba
 
 - **Canvas:** `font-size: 14px; line-height: 1.75`, content `max-width: 680–760px`, centered, `padding: 48px 32px 72px` (mobile `28px 18px 52px`). **Mobile‑first**: the Samsung S26 Ultra is the primary device.
 - **Theme before first paint:** a synchronous `/theme.js` in `<head>` reads the `lf_theme` cookie, then `localStorage`, then `prefers-color-scheme`. Mark every `<script>` `data-cfasync="false"` so Cloudflare Rocket Loader doesn't defer it.
-- **Grain overlay:** older sibling pages carry a fixed SVG `feTurbulence` layer at `opacity: 0.28`; the homepage dropped it.
+- **Corners:** 8 px on cards and fields, 6 px on small buttons. No grain texture on any page.
 - **Entrance animation:** `rise` — `opacity: 0; translateY(18px)` → settled — at `0.9s cubic-bezier(0.16,1,0.3,1)`, staggered. The homepage uses one short rise (12 px, 0.8 s) for header, content and footer.
 - **Accessibility baseline** on every site:
   - `:focus-visible` outline in `--accent`;
@@ -270,7 +283,7 @@ The status service adds state colors (`--up`, `--degraded`, `--down`) for its ba
 
 ### Shared components
 
-- **Base patterns:** `.controls` / `.controls-inner` / `.ctrl-btn` (top toggle bar: `PT | EN · ◐`), `.rule` (labelled section divider), `.hub` (service card), `.act-btn` (inline copy/open button), `.name` (clamped Cormorant display heading), `.micro` (small uppercase subtitle).
+- **Base patterns:** `.controls` / `.controls-inner` / `.ctrl-btn` (top toggle bar: `PT | EN · ◐`), `.rule` (labelled section divider), `.hub` (service card), `.act-btn` (inline copy/open button), `.name` (clamped display heading), `.micro` (small uppercase subtitle).
 - **Homepage only:** `.top` / `.controls`, `.tagline`, `.bio-wrap` (drop cap), `.reach` / `.copy`, `.label` (left-aligned rule), `.project` / `.pj-fig`, `.board` / `.group` / `.cta-link` (the link board), `.recent`, `.services` (ecosystem tiles), `.foot` and `.palette`.
 
 ---
@@ -314,7 +327,7 @@ All rights reserved. The content and design belong to Luca F. Chala.
 
 ## Album launch notice (from fotos)
 
-`index.html` loads `https://fotos.lucafchala.com/destaque.js` (`async`, before `</body>`). The script asks `fotos.lucafchala.com/api/destaque` and **draws something only when fotos launches an album with "Destaque máximo no site"** on: a blue strip at the top, "TURMA 2026 · COLÉGIO SANTA CRUZ **Entre Nós** · o álbum está no ar · Ver o álbum →". Until then nothing shows.
+`index.html` loads `https://fotos.lucafchala.com/destaque.js` (`async`, before `</body>`). The script asks `fotos.lucafchala.com/api/destaque` and **draws something only when fotos launches an album with "Destaque máximo no site"** on: a blue strip at the top, "TURMA 2026 · COLÉGIO SANTA CRUZ **Entre Nós** · o álbum está no ar · Ver o álbum →". As of 2026‑12‑21 it is on, with Entre Nós; once it is switched off in fotos' dashboard, nothing shows.
 
 - It lives in a closed shadow root (this site's CSS doesn't touch it, and it doesn't touch the page), built without `innerHTML` and without cookies. The × hides it for 3 days on that device (`localStorage`). fotos down → nothing shows.
 - **CSP (`_headers`):** `https://fotos.lucafchala.com` is in `script-src`; `connect-src https://*.lucafchala.com` already covers the API call.
