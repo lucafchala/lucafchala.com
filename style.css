@@ -105,7 +105,7 @@ html:not(.js) .needs-js { display: none; }
 
 /* ── Top row ── */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 48px; }
-.brand { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+.brand { padding: 4px 0; font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; transition: color 0.15s; }
 .brand:hover { color: var(--accent); }
 
 .controls { display: flex; align-items: center; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 3px; }
@@ -140,8 +140,10 @@ html:not(.js) #btn-search, html:not(.js) #btn-search + .ctrl-sep { display: none
 }
 .name em { font-style: italic; color: var(--accent); }
 
-.tagline { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.tagline li + li::before { content: ''; display: inline-block; width: 3px; height: 3px; margin-right: 12px; border-radius: 50%; background: var(--border-strong); vertical-align: middle; }
+.tagline { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+/* The dot closes an item instead of opening the next: on a phone the wrapped
+   second line used to start with it. */
+.tagline li:not(:last-child)::after { content: ''; display: inline-block; width: 3px; height: 3px; margin-left: 12px; border-radius: 50%; background: var(--border-strong); vertical-align: middle; }
 .callsign { color: var(--accent); font-weight: 500; letter-spacing: 0.14em; -webkit-tap-highlight-color: transparent; user-select: none; }
 
 .rule { display: flex; align-items: center; gap: 16px; margin: 36px 0; font-size: 10px; letter-spacing: 0.12em; color: var(--muted); }
@@ -178,7 +180,7 @@ html:not(.js) #btn-search, html:not(.js) #btn-search + .ctrl-sep { display: none
 
 /* ── Blocks ── */
 .block { margin-top: 64px; }
-.label { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.label { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
 .arr, .arr-ext { display: inline-block; color: var(--accent-dim); transition: color 0.15s, transform 0.2s var(--ease); }
@@ -200,7 +202,7 @@ a:hover .arr { transform: translateX(3px); }
 .board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px 10px; transition: border-color 0.2s; }
 .group:hover { border-color: var(--border-strong); }
-.group h3 { font-size: 9.5px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
+.group h3 { font-size: 11px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
 .group ul, .group ol { list-style: none; }
 .group ul a { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 12.5px; text-decoration: none; transition: color 0.15s; }
 .group ul a:hover { color: var(--accent); }
@@ -220,7 +222,7 @@ a:hover .arr { transform: translateX(3px); }
 .services a { display: flex; flex-direction: column; gap: 1px; min-height: 52px; padding: 9px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; text-decoration: none; transition: border-color 0.2s, color 0.15s; }
 .services a:hover { border-color: var(--accent-dim); }
 .services .t { font-size: 12.5px; color: var(--text); }
-.services .d { font-size: 10.5px; color: var(--muted); }
+.services .d { font-size: 11px; color: var(--muted); }
 .services a:hover .t { color: var(--accent); }
 
 /* ── Footer ── */
@@ -231,7 +233,7 @@ a:hover .arr { transform: translateX(3px); }
 .foot-links a:hover { color: var(--accent); }
 .sign { margin-top: 28px; font-family: var(--serif); font-size: 24px; font-weight: 300; font-style: italic; color: var(--text-2); }
 .sign em { color: var(--accent); }
-.foot-meta { margin-top: 4px; font-size: 10.5px; color: var(--muted); }
+.foot-meta { margin-top: 4px; font-size: 11px; color: var(--muted); }
 
 /* ── Command palette ── */
 .palette { margin: 10vh auto auto; width: min(560px, calc(100vw - 24px)); max-height: min(560px, 76vh); border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg); color: var(--text); box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.5); padding: 0; overflow: hidden; }
