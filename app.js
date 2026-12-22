@@ -337,7 +337,7 @@
         function collect() {
             const seen = new Set();
             const out = [];
-            document.querySelectorAll('main section[id] a[href], .site-foot a[href]').forEach(a => {
+            document.querySelectorAll('main section[id] a[href], footer.foot a[href]').forEach(a => {
                 const href = a.href;
                 if (seen.has(href) || a.getAttribute('href').startsWith('#')) return;
                 seen.add(href);
