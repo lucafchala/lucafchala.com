@@ -12,7 +12,6 @@
             theme_aria: 'Alternar tema claro/escuro',
             r_student: 'Estudante',
             r_photo: 'Fotógrafo',
-            hero_lede: 'Aprovado em Engenharia de Computação no Inteli (começo em 2027). Construo a minha própria infraestrutura, fotografo eventos e opero rádio.',
             h_projects: 'Projetos',
             pj1_t: 'Galeria de fotos com privacidade',
             pj1_d: 'Fotos de eventos entregues por uma galeria com acesso protegido e pedido de remoção conforme a LGPD, em vez de uma pasta aberta.',
@@ -24,11 +23,11 @@
             pj4_l1: 'Abrir a demo',
             pj2_t: 'Homelab e monitoramento',
             pj2_d: 'Um servidor Linux com Docker e os sites lucafchala.com na Cloudflare, monitorados para eu saber quando algo cai.',
-            pj2_f: '<strong>10</strong> serviços · desde 2026',
+            pj2_f: '<strong>15+</strong> serviços · desde 2026',
             pj2_l1: 'Status',
             pj3_t: 'Curadoria para o T-Embed',
             pj3_d: 'Fontes públicas para a placa com o firmware Bruce, reorganizadas e documentadas em português e inglês. É curadoria, não código original.',
-            pj3_f: '<strong>~55.800</strong> arquivos · sem duplicatas',
+            pj3_f: '<strong>~56.000</strong> arquivos · organizados por categoria',
             ai_note: 'Sobre IA: o código dos meus projetos atuais é escrito com apoio do Claude. Os requisitos, a arquitetura, a revisão, as decisões e a operação são meus.',
             h_photo: 'Fotografia',
             gear: 'Equipamento',
@@ -87,7 +86,6 @@
             theme_aria: 'Toggle light/dark theme',
             r_student: 'Student',
             r_photo: 'Photographer',
-            hero_lede: 'Admitted to Computer Engineering at Inteli (starting 2027). I build my own infrastructure, photograph events and operate amateur radio.',
             h_projects: 'Projects',
             pj1_t: 'Photo gallery with privacy',
             pj1_d: 'Event photos delivered through a gallery with protected access and removal requests under Brazil’s data protection law (LGPD), not an open folder.',
@@ -99,11 +97,11 @@
             pj4_l1: 'Open the demo',
             pj2_t: 'Homelab and monitoring',
             pj2_d: 'A Linux server with Docker and the lucafchala.com sites on Cloudflare, monitored so I know when something goes down.',
-            pj2_f: '<strong>10</strong> services · since 2026',
+            pj2_f: '<strong>15+</strong> services · since 2026',
             pj2_l1: 'Status',
             pj3_t: 'T-Embed curation',
             pj3_d: 'Public sources for the board with the Bruce firmware, reorganized and documented in Portuguese and English. It is curation, not original code.',
-            pj3_f: '<strong>~55,800</strong> files · no duplicates',
+            pj3_f: '<strong>~56,000</strong> files · sorted by category',
             ai_note: 'About AI: the code of my current projects is written with help from Claude. The requirements, architecture, review, decisions and operation are mine.',
             h_photo: 'Photography',
             gear: 'Gear',
@@ -309,17 +307,6 @@
     $('#btn-pt').addEventListener('click', () => setLang('pt', true));
     $('#btn-en').addEventListener('click', () => setLang('en', true));
     $('#btn-theme').addEventListener('click', toggleTheme);
-
-
-    // Print the "Outros canais" too; it's the only collapsed thing left on the page.
-    (function () {
-        let closed = [];
-        window.addEventListener('beforeprint', () => {
-            closed = [...document.querySelectorAll('details.others')].filter(d => !d.open);
-            closed.forEach(d => { d.open = true; });
-        });
-        window.addEventListener('afterprint', () => { closed.forEach(d => { d.open = false; }); closed = []; });
-    })();
 
     // ── Command palette ──
     const palette = (function () {

@@ -109,4 +109,4 @@ jobs:
           exp=$(curl -s --max-time 20 "$BASE_URL/.well-known/security.txt" | sed -n 's/^Expires: *//p')
           left=$(( ( $(date -d "$exp" +%s) - $(date +%s) ) / 86400 ))
           echo "Expires $exp ($left days left)"
-          [ "$left" -ge 30 ] || { echo "FAIL: renew .well-known/security.txt (lucafchala.com, proof and status)"; exit 1; }
+          [ "$left" -ge 30 ] || { echo "FAIL: renew .well-known/security.txt (lucafchala.com, proof, status and portal_radio)"; exit 1; }

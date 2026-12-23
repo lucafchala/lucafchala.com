@@ -59,7 +59,7 @@ todo.md             # Open follow-ups (also tracked as GitHub issues)
 
 - **Never add an inline `<script>` or an `on*=` attribute.** Put code in `app.js` (or a new file) and use `addEventListener`.
 - CI (`checks.yml` → "CSP hashes cover every inline script") fails if any executable inline script or handler appears in any `.html` file, since none is allowed.
-- `style-src` allows `'unsafe-inline'` (a few style attributes remain in the markup); `font-src 'self'`.
+- `style-src` allows `'unsafe-inline'` (the generated `404.html` has a `<style>` block, and `destaque.js` injects its styles); `font-src 'self'`.
 
 ### Cloudflare zone rewrites (production only)
 
