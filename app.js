@@ -346,6 +346,10 @@
                 // Every link component names its title `.t`; plain links use their text.
                 let label = clean((a.querySelector('.t') || a).textContent);
                 if (a.dataset.palI18n) label = t(a.dataset.palI18n);
+                // A project's links say "GitHub" or "Status": without the project's
+                // name, searching for it finds nothing and "GitHub" repeats 4 times.
+                const proj = a.closest('.project');
+                if (proj) label = clean(proj.querySelector('h3').textContent) + ' · ' + label;
                 out.push({
                     label,
                     hint: href.replace(/^https?:\/\//, '').replace(/^mailto:/, '').replace(/\/$/, ''),
