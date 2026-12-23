@@ -30,8 +30,8 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ── Tokens: the ecosystem's shared palette (README → Design system → Color
-   tokens), the same values dash, url, paste, keys, proof, pays and status use. ── */
+/* ── Tokens: the homepage's own palette (README → Design system → Color
+   tokens). The sibling sites use the fotos look, with other values. ── */
 :root {
     --bg:            #0d0c0a;
     --surface:       #161412;
