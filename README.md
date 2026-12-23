@@ -30,7 +30,7 @@ Every site is its own GitHub repository and its own Cloudflare deployment; no tw
 | **proof.lucafchala.com** | `proof.lucafchala.com` | Cloudflare Pages (static, no JS; a Pages Function adds the album notice) | PGP‑signed identity statement + how to verify it |
 | **pays.lucafchala.com** | `pays.lucafchala.com` | Cloudflare Pages (static; a Pages Function adds the album notice) | Private subscription tracker (`subs`); data stays in the browser |
 | **status.lucafchala.com** | `status.lucafchala.com` | Cloudflare Pages + Pages Functions | Status dashboard with server‑side functional checks and email alerts (Resend + KV/D1) |
-| **portal_radio** | `radio.lucafchala.com` | Cloudflare Workers (static assets) | Amateur‑radio portal: per‑callsign profiles, live APRS, PIX donations |
+| **portal_radio** | `radio.lucafchala.com` | Cloudflare Pages | Amateur‑radio portal: per‑callsign profiles, live APRS, PIX donations |
 | **restricted** | `restricted.lucafchala.com` | Cloudflare Worker + KV | A capture‑the‑flag puzzle with a public leaderboard |
 | **fotos** | `fotos.lucafchala.com`, `entrenos2026.com` | Cloudflare Worker + KV, D1 and R2 | Photo galleries with admin dashboard, LGPD removal flow and metrics; it also serves the graduation album at `entrenos2026.com` (own design system) |
 | **Hevy-community-update** | `hevy.lucafchala.com` | Cloudflare Worker (static assets + a `/v1` proxy) | Free tools on top of a Hevy training log; the first one plans deloads |
