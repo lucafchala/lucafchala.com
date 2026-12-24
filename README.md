@@ -172,7 +172,7 @@ People look for *Luca Ferriani Chala*, parts of it (*Luca Chala*, *Luca F. Chala
 
 - **One title, everywhere it is set.** `<title>` and `og:title` in `index.html` and `doc_title` in `app.js` (PT and EN) all start with `Luca Ferriani Chala (@lucafchala)`. A crawler runs `app.js`, asks for no language and gets English, so what counts in the end is the EN `doc_title`: until 2026‑12‑24 it said only "Luca F. Chala". CI checks the four.
 - **The name is visible text,** not only metadata: the bio opens with it, the footer closes with it, and `@lucafchala` is in the tagline, in both languages.
-- **Structured data:** `WebSite` (site name, with the full name and the handle in `alternateName`) and `ProfilePage` → `Person`, whose `@id` is `https://lucafchala.com/#person`. keys, fotos and radio use the same `@id`, so search engines join the sites into one person. Bump `dateModified` (and `lastmod` in `sitemap.xml`) when the content changes, not on every deploy.
+- **Structured data:** `WebSite` (site name, with the full name and the handle in `alternateName`) and `ProfilePage` → `Person`, whose `@id` is `https://lucafchala.com/#person`, with the full name in `name` and the short forms and the handle in `alternateName`. keys, fotos and radio use the same `@id`, so search engines join the sites into one person. Bump `dateModified` (and `lastmod` in `sitemap.xml`) when the content changes, not on every deploy.
 - **No language URL.** The page is one address that changes language in place; Google may index only one of the two. The owner's name is the same in both, so a separate `/en/` isn't worth a second copy.
 
 Position and timing are up to the search engine: a new title takes from days to weeks to show.
