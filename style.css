@@ -144,6 +144,8 @@ html:not(.js) #btn-search, html:not(.js) #btn-search + .ctrl-sep { display: none
 /* The dot closes an item instead of opening the next: on a phone the wrapped
    second line used to start with it. */
 .tagline li:not(:last-child)::after { content: ''; display: inline-block; width: 3px; height: 3px; margin-left: 12px; border-radius: 50%; background: var(--border-strong); vertical-align: middle; }
+/* A handle is typed in lower case; the rest of the line is set in capitals. */
+.handle { letter-spacing: 0.06em; text-transform: none; }
 .callsign { color: var(--accent); font-weight: 500; letter-spacing: 0.14em; -webkit-tap-highlight-color: transparent; user-select: none; }
 
 .rule { display: flex; align-items: center; gap: 16px; margin: 36px 0; font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
@@ -200,14 +202,14 @@ a:hover .arr { transform: translateX(3px); }
 
 /* The link board */
 .board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px 10px; transition: border-color 0.2s; }
+.group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 14px 10px; transition: border-color 0.2s; }
 .group:hover { border-color: var(--border-strong); }
 .group h3 { font-size: 11px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
 .group ul, .group ol { list-style: none; }
-.group ul a { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 12.5px; text-decoration: none; transition: color 0.15s; }
+.group ul a { display: flex; align-items: center; gap: 6px; min-height: 36px; font-size: 12.5px; text-decoration: none; transition: color 0.15s; }
 .group ul a:hover { color: var(--accent); }
 .group ul .arr-ext { font-size: 11px; }
-.group .cta-link { margin-left: -16px; padding-left: 14px; border-left: 2px solid var(--accent-dim); }
+.group .cta-link { margin-left: -14px; padding-left: 12px; border-left: 2px solid var(--accent-dim); }
 .group .cta-link:hover { border-left-color: var(--accent); }
 .group.wide { grid-column: 1 / -1; }
 
@@ -234,6 +236,24 @@ a:hover .arr { transform: translateX(3px); }
 .sign { margin-top: 28px; font-family: var(--serif); font-size: 24px; font-weight: 300; font-style: italic; color: var(--text-2); }
 .sign em { color: var(--accent); }
 .foot-meta { margin-top: 4px; font-size: 11px; color: var(--muted); }
+
+/* ── Text pages (privacidade/) ── */
+.prose { max-width: 42em; overflow-wrap: break-word; }
+.prose h1 { margin-bottom: 14px; font-family: var(--serif); font-size: clamp(46px, 13vw, 68px); font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+.prose h2, .prose h3 { margin: 40px 0 10px; font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+.prose h3 { margin-top: 32px; font-size: 22px; }
+.prose p, .prose li { font-size: 13.5px; line-height: 1.8; color: var(--text-2); }
+.prose p + p { margin-top: 12px; }
+.prose ul { padding-left: 1.3em; }
+.prose li + li { margin-top: 10px; }
+.prose li::marker { color: var(--accent-dim); }
+.prose strong { font-weight: 500; color: var(--text); }
+.prose code { font: inherit; color: var(--accent); }
+.prose a, .foot-meta a { color: var(--accent); text-underline-offset: 0.2em; }
+.prose a:hover, .foot-meta a:hover { color: var(--accent-hover); }
+.prose .date { margin-bottom: 24px; font-size: 11.5px; color: var(--muted); }
+.prose .other { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--border); }
+.prose .other h2 { font-size: 38px; font-weight: 300; }
 
 /* ── Command palette ── */
 .palette { margin: 10vh auto auto; width: min(560px, calc(100vw - 24px)); max-height: min(560px, 76vh); border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg); color: var(--text); box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.5); padding: 0; overflow: hidden; }

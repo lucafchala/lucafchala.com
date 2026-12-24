@@ -77,13 +77,13 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
 - **Deploy trigger:** every push to `main` → automatic Cloudflare Pages deployment.
 - **Runtime:** 100% client‑side, in three files:
   - `theme.js` — loaded synchronously in `<head>`; applies the theme before first paint.
-  - `app.js` — language, command palette (`/` or ⌘K), copy‑to‑clipboard, the São Paulo clock, the easter eggs.
+  - `app.js` — language, command palette (`/` or ⌘K), copy‑to‑clipboard, recent galleries, the easter eggs.
   - `style.css` — all styles.
 
   The only inline `<script>` is the JSON‑LD data block, which never executes.
 - **CSP:** `script-src 'self'` plus Cloudflare Web Analytics and fotos' album notice (`fotos.lucafchala.com/destaque.js`). There are **no hashes to maintain**: every executable script is a file.
 - **CI** (GitHub Actions):
-  - `checks.yml` validates JSON, internal links, and that no inline script or `on*=` handler would be blocked by the CSP.
+  - `checks.yml` validates JSON, internal links, that no inline script or `on*=` handler would be blocked by the CSP, that the PT text in the markup matches the strings in `app.js`, and that every title keeps the full name (see [Being found by name](#being-found-by-name)).
   - `smoke-test.yml` runs on every push to `main` (after waiting until Cloudflare Pages serves the pushed version of a changed file), daily, and on demand. It requests the key routes and assets and checks:
     - the CSP header, with no `'unsafe-inline'` in `script-src`;
     - that `/instagram` and `/pgp` redirect correctly;
@@ -94,7 +94,7 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
   - `checks.yml` also runs monthly: its `security.txt` step fails when `Expires` is less than 30 days away. The same step exists in proof.lucafchala.com, status.lucafchala.com and portal_radio; renew all four together.
   - `copies.yml` runs monthly and compares the files copied between repos (`theme.js`, `destaque-servidor.js`, the PGP key, the `security.txt` date).
 - **Consumes:** fotos' `/api/recentes` (recent galleries) and `/destaque.js` (album notice). Nothing third‑party besides Web Analytics. Fonts are self‑hosted in `fonts/`. Cloudflare Web Analytics is a **manual snippet in `index.html`** (home only; the zone's automatic injection is off), allowed by the CSP.
-- **Exposes:** the landing page (`/`), the short links in `_redirects` (e.g. `/instagram`, `/pgp`), the `/status` redirect, and the shared `404`.
+- **Exposes:** the landing page (`/`), the privacy notice for the whole ecosystem (`/privacidade/`), the short links in `_redirects` (e.g. `/instagram`, `/pgp`), the `/status` redirect, and the shared `404`.
 
 ---
 
@@ -156,15 +156,30 @@ Without a saved choice, the theme follows `prefers-color-scheme` and the languag
 The omg.lol-era link board, brought back and modernized (owner's call, after a fotos-style pass was rejected as too generic). It speaks to recruiters first and is the hub of the `*.lucafchala.com` system. Phone first (360–430 px base; 640 / 720 px only add columns), every section open, no accordion. Checked in both themes at 390 px and 1440 px.
 
 - **Top row:** `lucafchala.com`, then one bordered control strip: **search** (command palette), **PT/EN**, **theme**.
-- **Intro:** the Cormorant name (`Luca F.` / `Chala`), a mono tagline (hold `PU2XIK` for the radio sweep), the `CQ DE PU2XIK` rule, the serif bio with an amber drop cap, one mono line about the 2025 internship, and the email with a copy button (assembled in JS).
-- **Projetos:** an editorial list, not cards: the key figure (a left margin column from 720 px), a serif title, one mono sentence, links. Then the sentence about AI use.
+- **Intro:** the Cormorant name (`Luca F.` / `Chala`), a mono tagline (hold `PU2XIK` for the radio sweep; `@lucafchala` stays in lower case), the `CQ DE PU2XIK` rule, the serif bio with an amber drop cap, which opens with the full name, one mono line about the 2025 internship, and the email with a copy button (assembled in JS).
+- **Projetos:** an editorial list, not cards: the key figure (a left margin column from 720 px), a serif title, one mono sentence, links. Then the sentence about AI use. The first one shows the class album at `entrenos2026.com`; its figure comes from the public count at `entrenos2026.com/numeros`, rounded down.
 - **Link board** (`#links`): Fotografia, Rádio, Contato, Mais, then **Galerias recentes** across the full width: the 3 newest galleries already open to the public. They update themselves: after load the page reads `fotos.lucafchala.com/api/recentes` (CORS-open, 5‑min cache), drops `em breve` ones and redraws; the list in `index.html` is the no‑JS/offline fallback; links are rebuilt from the validated slug.
 - **Ecossistema:** a tile per subdomain (fotos, radio, paste, url, status, keys, proof, restricted) with a few words each.
-- **Footer:** the PGP-signing note, proof / keys / keys.openpgp.org / security.txt / llms.txt / sitemap, `73 de PU2XIK`, credit. Shortcuts show on the `?` key.
+- **Footer:** the PGP-signing note, proof / keys / keys.openpgp.org / privacy / security.txt / llms.txt / sitemap, `73 de PU2XIK`, credit. Shortcuts show on the `?` key.
 
 No live status on the homepage (an earlier pass with status dots and uptime read like a dashboard). `status.lucafchala.com/api/resumo` stays in use by dash.
 
 Translations live in the `i18n` object in `app.js`. Elements carry `data-i18n` / `data-i18n-aria`, and the PT text in the markup is the no‑JS fallback. The email address is assembled in JS to dodge naive scrapers.
+
+### Being found by name
+
+People look for *Luca Ferriani Chala*, parts of it (*Luca Chala*, *Luca F. Chala*) and the handle *lucafchala*. What makes the pages answer those searches:
+
+- **One title, everywhere it is set.** `<title>` and `og:title` in `index.html` and `doc_title` in `app.js` (PT and EN) all start with `Luca Ferriani Chala (@lucafchala)`. A crawler runs `app.js`, asks for no language and gets English, so what counts in the end is the EN `doc_title`: until 2026‑12‑24 it said only "Luca F. Chala". CI checks the four.
+- **The name is visible text,** not only metadata: the bio opens with it, the footer closes with it, and `@lucafchala` is in the tagline, in both languages.
+- **Structured data:** `WebSite` (site name, with the full name and the handle in `alternateName`) and `ProfilePage` → `Person`, whose `@id` is `https://lucafchala.com/#person`. keys, fotos and radio use the same `@id`, so search engines join the sites into one person. Bump `dateModified` (and `lastmod` in `sitemap.xml`) when the content changes, not on every deploy.
+- **No language URL.** The page is one address that changes language in place; Google may index only one of the two. The owner's name is the same in both, so a separate `/en/` isn't worth a second copy.
+
+Position and timing are up to the search engine: a new title takes from days to weeks to show.
+
+### `privacidade/index.html`
+
+The privacy notice for every `*.lucafchala.com` site, PT first and EN below (`#english`), with no script besides `theme.js`. fotos (with entrenos2026.com) and hevy have their own policies and are only linked. Every sentence describes something the code does today; when a site starts keeping something new (a form, an embed, a counter), change this page, both languages and the date.
 
 ### PURLs — the `_redirects` file
 
@@ -201,12 +216,13 @@ All behaviour is in `404.js`, loaded from `'self'`, so the page needs nothing sp
 .
 ├── index.html          # Landing page markup (JSON-LD is the only inline <script>)
 ├── style.css           # All homepage styles
-├── app.js              # Homepage behaviour: i18n, palette, clock, copy, easter eggs, WebMCP
+├── app.js              # Homepage behaviour: i18n, palette, recent galleries, copy, easter eggs, WebMCP
 ├── theme.js            # Sync <head> script: theme before first paint (reads lf_theme cookie)
 ├── 404.html, 404.js    # Shared 404 (generated by dash — don't hand-edit)
 ├── _redirects          # PURL rules (generated by dash — don't hand-edit)
 ├── _headers            # Response headers: CSP, HSTS, COOP/CORP, Link, cache
 ├── transferring.html   # "Moved off omg.lol" holding page
+├── privacidade/index.html  # Privacy notice for the whole ecosystem (PT + EN, no JS)
 ├── status/index.html   # Redirect to status.lucafchala.com
 ├── notice.css          # Styles for those two pages (self-hosted fonts, shared theme)
 ├── robots.txt, sitemap.xml, llms.txt, manifest.json, .well-known/
@@ -297,6 +313,8 @@ The status service adds state colors (`--up`, `--degraded`, `--down`) for its ba
 - **Dark/light theme** shared through the `lf_theme` cookie, restored before paint. The exception is `portal_radio`, dark and Portuguese only.
 - **CSP without `'unsafe-inline'` scripts.** Put JavaScript in files (`script-src 'self'`) and wire events with `addEventListener` — never `onclick=`. Sites that must keep a script inline (the dash app) pin it by `sha256` hash and have CI fail when the hash drifts.
 - **Self‑hosted fonts**, `font-src 'self'`.
+- **One name on every public site.** Each page links back to `https://lucafchala.com/` with *Luca Ferriani Chala* as the link text (`rel="author"`), and any JSON‑LD `Person` uses the `@id` `https://lucafchala.com/#person`. See [Being found by name](#being-found-by-name).
+- **Personal data is written down.** A site that starts keeping something about its visitors says so in [`/privacidade/`](https://lucafchala.com/privacidade/), in the same week.
 - **Cloudflare `_redirects`** for short links: `/<slug>  <dest>  302` (301 only for links marked permanent).
 - **Don't edit generated files by hand.** Every file dash writes starts with a `generated by dash.lucafchala.com (genX)` marker. Change them through dash:
   - `_redirects`, `404.*`
