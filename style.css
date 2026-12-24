@@ -97,11 +97,13 @@ html:not(.js) .needs-js { display: none; }
     padding: 20px max(22px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
 }
 
-/* One entrance for the whole page: header, content, footer rise in turn. */
+/* One entrance for the whole page: header, content, footer rise in turn. Only
+   the position moves: starting from opacity 0 left a slow phone with an empty
+   screen for about half a second after the page was ready. */
 .page > * { animation: rise 0.8s var(--ease) both; }
 .page > main { animation-delay: 0.08s; }
 .page > .foot { animation-delay: 0.16s; }
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
 
 /* ── Top row ── */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 48px; }

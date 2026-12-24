@@ -28,6 +28,7 @@ todo.md             # Open follow-ups (also tracked as GitHub issues)
 
 - **No framework, no build tool.** Pure HTML, CSS, vanilla JS. Edit and push.
 - **HTML / CSS / JS are separate files.** Keep them that way: markup in `index.html`, styles in `style.css`, behaviour in `app.js`. The JSON‑LD block in `<head>` is the only inline `<script>`; it's data and never executes.
+- **Nothing invisible or in the wrong language in the first frame.** `app.js` is in `<head>` with `defer blocking="render"` (the first paint waits for the translation), and the entrance animation only moves the page: no `opacity: 0`, which left slow phones with an empty screen.
 - **Bilingual.** Strings live in the `i18n` object in `app.js`. Elements carry `data-i18n="key"` (innerHTML) or `data-i18n-aria="key"` (aria-label). The PT text in the markup is the no‑JS fallback, so keep both in sync.
 - **The full name stays in every title.** `<title>`, `og:title`, `twitter:title` and `doc_title` (PT and EN) start with `Luca Ferriani Chala (@lucafchala)`. Crawlers run `app.js` in English, so dropping it from the EN string alone takes the page out of a search for his name. The bio and the footer carry the full name as visible text too. CI checks the titles and that the PT markup matches the PT strings. README → "Being found by name".
 - **`/privacidade/` must match the code.** It says what each site keeps. A new form, embed, counter or cookie on any site changes that page (both languages and the date). Never write there something you didn't read in the code.

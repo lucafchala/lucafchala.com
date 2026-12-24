@@ -133,6 +133,9 @@
     </script>
 
     <script data-cfasync="false" src="/theme.js"></script>
+    <!-- blocking="render" (only works in <head>): the first paint waits for app.js, so an
+         English visitor never sees the Portuguese text first. -->
+    <script data-cfasync="false" src="/app.js" defer blocking="render"></script>
 
     <link rel="stylesheet" href="/style.css">
 </head>
@@ -329,7 +332,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script data-cfasync="false" src="/app.js"></script>
     <!-- Cloudflare Web Analytics, manual snippet (home only; lucafchala.com#18). The token is public by design. -->
     <!-- Aviso de lançamento de álbum (faixa no topo). Só desenha algo quando há
          álbum lançado em fotos.lucafchala.com; antes disso, não faz nada. -->
