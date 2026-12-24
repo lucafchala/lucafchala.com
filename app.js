@@ -3,7 +3,9 @@
 
     const i18n = {
         pt: {
-            doc_title: 'Luca F. Chala · Estudante, projetos, fotografia e rádio',
+            // Same pattern as <title> in index.html, with the full name and the handle: a
+            // crawler runs this script, and what it leaves in document.title is what gets indexed.
+            doc_title: 'Luca Ferriani Chala (@lucafchala) · Fotografia, rádio e projetos',
             brand_aria: 'lucafchala.com: início',
             skip: 'Pular para o conteúdo',
             newtab: '(abre em nova aba)',
@@ -14,9 +16,9 @@
             r_photo: 'Fotógrafo',
             h_projects: 'Projetos',
             pj1_t: 'Galeria de fotos com privacidade',
-            pj1_d: 'Fotos de eventos entregues por uma galeria com acesso protegido e pedido de remoção conforme a LGPD, em vez de uma pasta aberta.',
-            pj1_f: '<strong>~68</strong> participantes · FNUSC 2026',
-            pj1_l1: 'Ver o caso',
+            pj1_d: 'Fotos de eventos entregues por uma galeria própria, com acesso protegido, busca pelo rosto com consentimento e pedido de remoção conforme a LGPD, em vez de uma pasta aberta.',
+            pj1_f: '<strong>12.000+</strong> fotos · álbum da Turma 2026',
+            pj1_l1: 'Ver o álbum',
             pj4_t: 'Deload Planner para o Hevy',
             pj4_d: 'Lê o histórico de treinos do Hevy, diz se está na hora de uma semana mais leve e monta o plano. Os treinos ficam no navegador.',
             pj4_f: '<strong>Aprovado</strong> pelo Hevy · dez. 2026',
@@ -34,7 +36,7 @@
             h_radio: 'Rádio',
             l_profile: 'Perfil PU2XIK',
             l_portal: 'Portal',
-            bio: 'Estudante em São Paulo, aprovado em Engenharia de Computação no Inteli (começo em 2027). Construo e mantenho a minha própria infraestrutura, fotografo eventos com uma <strong>Sony A6700</strong> e opero rádio sob o indicativo <strong>PU2XIK</strong>.',
+            bio: 'Sou Luca Ferriani Chala, estudante em São Paulo, aprovado em Engenharia de Computação no Inteli (começo em 2027). Construo e mantenho a minha própria infraestrutura, fotografo eventos com uma <strong>Sony A6700</strong> e opero rádio sob o indicativo <strong>PU2XIK</strong>.',
             h_contact: 'Contato',
             copy: 'copiar',
             copied: 'Copiado',
@@ -74,10 +76,11 @@
             e_proof: 'identidade assinada',
             e_restricted: 'um enigma',
             f_proof: 'Prova de propriedade',
-            f_keys: 'Chaves PGP e SSH'
+            f_keys: 'Chaves PGP e SSH',
+            f_privacy: 'Privacidade'
         },
         en: {
-            doc_title: 'Luca F. Chala · Student, projects, photography and radio',
+            doc_title: 'Luca Ferriani Chala (@lucafchala) · Photography, radio and projects',
             brand_aria: 'lucafchala.com: home',
             skip: 'Skip to content',
             newtab: '(opens in a new tab)',
@@ -88,9 +91,9 @@
             r_photo: 'Photographer',
             h_projects: 'Projects',
             pj1_t: 'Photo gallery with privacy',
-            pj1_d: 'Event photos delivered through a gallery with protected access and removal requests under Brazil’s data protection law (LGPD), not an open folder.',
-            pj1_f: '<strong>~68</strong> participants · FNUSC 2026',
-            pj1_l1: 'See the case',
+            pj1_d: 'Event photos delivered through my own gallery, with protected access, consent-based face search and removal requests under Brazil’s data protection law (LGPD), not an open folder.',
+            pj1_f: '<strong>12,000+</strong> photos · Class of 2026 album',
+            pj1_l1: 'See the album',
             pj4_t: 'Deload Planner for Hevy',
             pj4_d: 'Reads your Hevy training log, tells you when a lighter week is due and builds the plan. Workouts stay in the browser.',
             pj4_f: '<strong>Approved</strong> by Hevy · Dec 2026',
@@ -108,7 +111,7 @@
             h_radio: 'Radio',
             l_profile: 'PU2XIK profile',
             l_portal: 'Portal',
-            bio: 'Student in São Paulo, admitted to Computer Engineering at Inteli (starting 2027). I build and run my own infrastructure, photograph events with a <strong>Sony A6700</strong> and operate amateur radio under the callsign <strong>PU2XIK</strong>.',
+            bio: 'I am Luca Ferriani Chala, a student in São Paulo, admitted to Computer Engineering at Inteli (starting 2027). I build and run my own infrastructure, photograph events with a <strong>Sony A6700</strong> and operate amateur radio under the callsign <strong>PU2XIK</strong>.',
             h_contact: 'Contact',
             copy: 'copy',
             copied: 'Copied',
@@ -148,7 +151,8 @@
             e_proof: 'signed identity',
             e_restricted: 'a puzzle',
             f_proof: 'Proof of ownership',
-            f_keys: 'PGP and SSH keys'
+            f_keys: 'PGP and SSH keys',
+            f_privacy: 'Privacy'
         }
     };
 
@@ -609,6 +613,8 @@
                     async execute() {
                         const profile = {
                             name: 'Luca F. Chala',
+                            fullName: 'Luca Ferriani Chala',
+                            handle: '@lucafchala',
                             callsign: 'PU2XIK',
                             location: 'São Paulo, Brazil',
                             roles: ['Student', 'Photographer', 'Amateur radio operator'],

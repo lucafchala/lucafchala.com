@@ -117,6 +117,37 @@ jobs:
           print("All inline scripts are covered by the CSP.")
           PY
 
+      # A crawler runs app.js in English, so a title that lost the name in one
+      # language alone takes the page out of a search for it, and nobody notices.
+      # Same for a PT string changed in only one of the two files.
+      - name: Titles keep the full name, and the PT markup matches the strings
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const js = fs.readFileSync('app.js', 'utf8');
+          const ini = js.indexOf('const i18n = ') + 'const i18n = '.length;
+          const i18n = new Function('return ' + js.slice(ini, js.indexOf('\n    };', ini)) + '\n}')();
+          const bad = [];
+          const name = 'Luca Ferriani Chala (@lucafchala)';
+          const meta = (k) => (html.match(new RegExp(`<meta (?:property|name)="${k}" content="([^"]*)"`)) || [])[1] || '';
+          const titles = { '<title>': (html.match(/<title>([^<]*)</) || [])[1] || '', 'og:title': meta('og:title'),
+            'twitter:title': meta('twitter:title'), 'doc_title pt': i18n.pt.doc_title, 'doc_title en': i18n.en.doc_title };
+          for (const [k, v] of Object.entries(titles)) if (!v.startsWith(name)) bad.push(`${k} doesn't start with "${name}": ${v}`);
+          if (titles['<title>'] !== i18n.pt.doc_title) bad.push('<title> and the PT doc_title differ');
+          for (const k of new Set([...Object.keys(i18n.pt), ...Object.keys(i18n.en)]))
+            if (!i18n.pt[k] || !i18n.en[k]) bad.push(`string "${k}" is missing in one language`);
+          const tidy = (s) => s.replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+          let n = 0;
+          for (const [, , key, inner] of html.matchAll(/<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)) {
+            n++;
+            if (tidy(inner) !== tidy(i18n.pt[key] || '')) bad.push(`"${key}": the markup says "${tidy(inner)}", app.js says "${i18n.pt[key]}"`);
+          }
+          if (n < 40) bad.push(`only ${n} data-i18n elements read: the check itself broke`);
+          if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
+          console.log(`Titles keep the full name; ${n} PT strings match.`);
+          JS
+
       # Rocket Loader is off today, but a re-enable would defer theme.js and
       # break theme-before-paint on every page that forgot the opt-out.
       - name: Every script tag opts out of Rocket Loader

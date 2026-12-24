@@ -1,19 +1,17 @@
 # TODO — ecosystem follow-ups
 
-_Last updated: 2026-12-21. Each open item is a GitHub issue; this file is the index._
+_Last updated: 2026-12-24. Each open item is a GitHub issue; this file is the index._
 
 ## Open
 
 Everything open needs the owner: a secret, the private key, a decision, or a dashboard check. Each issue has the exact steps and how to verify them.
 
-- [ ] **Click counts:** they work (the dash secrets are set). Left: roll the `dash cliques` token and check the numbers after logging in → lucafchala/dash.lucafchala.com#28
+- [ ] **PGP:** add an @lucafchala.com UID, revoke the tucas.me UIDs, publish WKD → #19; re-sign the proof statement → lucafchala/proof.lucafchala.com#6
 - [ ] **status:** `STATUS_ADMIN_TOKEN` (optional; Turnstile would need a CSP change first) → lucafchala/status.lucafchala.com#50
-- [ ] **PGP:** add an @lucafchala.com UID, revoke the tucas.me UIDs, publish WKD → lucafchala/lucafchala.com#19; re-sign the proof statement → lucafchala/proof.lucafchala.com#6
-- [ ] **Old branches:** delete the merged ones → #35
-- [ ] **Ideas not built:** hreflang, homepage staleness check → #38
-- [ ] **fotos** and **t-embed-cc1101-suite** keep their own issue lists.
+- [ ] **fotos** and **homelab-webssh** keep their own issue lists.
 
 ## Done ✅
+- 2026-12-24: **found by name** — full name and handle in every title and in the visible text, `WebSite` with alternate names; privacy notice for the whole ecosystem at `/privacidade/`; the first project is now the class album; click counts working (dash#28), old branches reviewed (#35) and the ideas list closed (#38).
 - 2026-12-21: **year-end cleanup** — CI on `actions/checkout@v7` everywhere; `copies.yml` compares the files shared between repos every month (#38, idea 2); homelab watchdog confirmed live on status (status#64). Docs of every repo checked against the code: the design system in the README described the look the sibling sites left in October, and the ecosystem map lacked five deployed projects.
 - 2026-09-27: **ecosystem pass merged** — 9 PRs, one per repo (review guide and production checks: #36). Highlights: fotos stored XSS via event title + IPv6 rate limits per /64 (fotos#191); status latency panel broken since #51, subscribe abuse, watchdog and duplicate-alert fixes (status#54); dash post-login open redirect, save/sync race (dash#34); notice pages off Google Fonts, stale status dots hidden, sturdier smoke-test (#34); landmarks in url/paste/keys/proof/pays.
 - 2026-09-25 (afternoon):
