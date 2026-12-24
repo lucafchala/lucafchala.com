@@ -262,6 +262,8 @@ The homepage tried the ecosystem look in October and went back to its own on 202
 
 (the homepage adds `cormorant-garamond-latin.woff2` and `cormorant-garamond-italic-latin.woff2`, weight `300 700`)
 
+**Homepage: a stand-in with Cormorant's measures.** Cormorant is much narrower than the serif a phone has, so while it loaded the bio took more lines, and the page jumped up to 130 px when it arrived, at every width. `style.css` declares the device's own Georgia (iPhone, Mac, Windows) and Noto Serif (Android) resized with `size-adjust` and the ascent/descent overrides. Measured on 2026‑12‑24 on the real text, PT and EN, at 21 widths from 320 to 1920 px: something moved at all of them before, at one after. If the font or its size changes, measure again: block the `woff2` files, compare the height of `.name` and `.bio` with the real font, and adjust `size-adjust` until they match. The overrides are Cormorant's ascent (92.4 %) and descent (28.7 %) divided by `size-adjust`. The italic isn't preloaded on purpose: it would delay the first text by about 0.2 s on a slow phone.
+
 with `font-src 'self'` in the CSP. Don't link Google Fonts: the zone's Cloudflare Fonts feature rewrites those links to same‑origin `/cf-fonts/…` files, which a `font-src https://fonts.gstatic.com` CSP then blocks. That silently broke the fonts on every subdomain until September 2026.
 
 ### Color tokens
