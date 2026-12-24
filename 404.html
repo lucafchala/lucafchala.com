@@ -32,7 +32,7 @@ html{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:15
 .act-btn{background:none;border:1px solid var(--border-strong);border-radius:6px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:5px 8px;min-height:28px;cursor:pointer;transition:color .15s,border-color .15s;text-decoration:none;display:inline-flex;align-items:center;line-height:1.2}
 .act-btn:hover{color:var(--text);border-color:var(--accent-dim)}
 .act-btn.ok{color:var(--accent);border-color:var(--accent-dim)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{transform:translateY(18px)}to{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root{--warn-bg:#1c1108;--warn-border:#5a3810}
 [data-theme=light]{--warn-bg:#fef6e4;--warn-border:#d4a455}

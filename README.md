@@ -76,8 +76,8 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
 - **Host:** Cloudflare Pages, serving the repo root statically. No build command.
 - **Deploy trigger:** every push to `main` → automatic Cloudflare Pages deployment.
 - **Runtime:** 100% client‑side, in three files:
-  - `theme.js` — loaded synchronously in `<head>`; applies the theme before first paint.
-  - `app.js` — language, command palette (`/` or ⌘K), copy‑to‑clipboard, recent galleries, the easter eggs.
+  - `theme.js` — loaded synchronously in `<head>`; applies the theme before first paint;
+  - `app.js` — language, command palette (`/` or ⌘K), copy‑to‑clipboard, recent galleries, the easter eggs. In `<head>` too, with `defer blocking="render"`: the first paint waits for it, so an English visitor never sees the Portuguese text first (browsers that don't know the attribute just paint earlier);
   - `style.css` — all styles.
 
   The only inline `<script>` is the JSON‑LD data block, which never executes.
@@ -287,7 +287,7 @@ The status service adds state colors (`--up`, `--degraded`, `--down`) for its ba
 - **Canvas:** text at 14–15 px with `line-height` 1.6–1.75, one centered column of 680–760 px, wider side padding only from tablet up. **Mobile‑first**: the Samsung S26 Ultra is the primary device.
 - **Theme before first paint:** a synchronous `/theme.js` in `<head>` reads the `lf_theme` cookie, then `localStorage`, then `prefers-color-scheme`. Mark every `<script>` `data-cfasync="false"` so Cloudflare Rocket Loader doesn't defer it.
 - **Corners:** 8 px on cards and fields, 6 px on small buttons. No grain texture on any page.
-- **Entrance animation:** `rise` — `opacity: 0; translateY(18px)` → settled — at `0.9s cubic-bezier(0.16,1,0.3,1)`, staggered. The homepage uses one short rise (12 px, 0.8 s) for header, content and footer.
+- **Entrance animation:** `rise` — `translateY(18px)` → settled — at `0.9s cubic-bezier(0.16,1,0.3,1)`, staggered. The homepage uses one short rise (12 px, 0.8 s) for header, content and footer. **Position only, never `opacity: 0`:** the text has to be readable in the first frame. The fade kept the main text off a slow phone for 0.1 to 1.5 s, depending on the site (measured on 2026‑12‑24).
 - **Accessibility baseline** on every site:
   - `:focus-visible` outline in `--accent`;
   - `prefers-reduced-motion` disables animations;
