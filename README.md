@@ -38,7 +38,7 @@ Every site is its own GitHub repository and its own Cloudflare deployment; no tw
 | **rg.lucafchala.com** | `rg.lucafchala.com` | Cloudflare Pages + `_worker.js` | ID‑card scanning and sending guides behind a PIN |
 | **homelab-webssh** | — (self‑hosted, Docker) | Fastify + Preact | Web SSH console for the homelab |
 | **homelab-vigia** | — | Cloudflare Worker + cron | Homelab watchdog read by `status` |
-| **spectral-drift** | static | Static page | Generative wave‑interference art (p5.js) with a hidden end‑to‑end‑encrypted P2P chat |
+| **spectral-drift** | static | Static page | Generative wave‑interference art (p5.js) |
 | **OMG.LOL_transfer** | — (tooling, not deployed) | Node scripts | Migration hub from omg.lol: export scripts, exported content, generated output |
 
 Public repositories outside the ecosystem's design system and monitoring: **t-embed-cc1101-suite** (content library for the LilyGO T‑Embed CC1101), **Edificio-maison-blanche.lucafchala.com** and **pagina-bia** (one‑page sites), **Alemanha-2026** (trip page), and the study projects **hangman**, **Python-cesar-shifter** and **a-calculadora**. **subs.lucafchala-com** is empty: the `subs` app lives in `pays.lucafchala.com`.
