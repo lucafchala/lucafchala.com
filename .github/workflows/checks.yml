@@ -148,6 +148,29 @@ jobs:
           console.log(`Titles keep the full name; ${n} PT strings match.`);
           JS
 
+      # axe measures a page at rest: a hover colour that is too pale only shows under the mouse.
+      - name: Text colours keep 4.5:1 in both themes, hover included
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          css = open('style.css', encoding='utf-8').read()
+          def lum(h):
+              v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+              v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
+              return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+          bad, n = [], 0
+          for theme in (':root', '[data-theme="light"]'):
+              block = css[css.index(theme + ' {'):].split('}')[0]
+              token = dict(re.findall(r'--([\w-]+):\s*(#[0-9a-fA-F]{6})\b', block))
+              for fg in ('text', 'text-2', 'muted', 'accent', 'accent-hover'):
+                  for bg in ('bg', 'surface'):
+                      a, b = lum(token[fg]), lum(token[bg])
+                      r, n = (max(a, b) + .05) / (min(a, b) + .05), n + 1
+                      if r < 4.5: bad.append(f'{theme} --{fg} on --{bg}: {r:.2f}:1')
+          if bad: print('\n'.join(bad)); sys.exit(1)
+          print(f'{n} pairs at 4.5:1 or more.')
+          PY
+
       # Rocket Loader is off today, but a re-enable would defer theme.js and
       # break theme-before-paint on every page that forgot the opt-out.
       - name: Every script tag opts out of Rocket Loader

@@ -84,7 +84,7 @@ State as of 2026-09-25 (lucafchala.com#18). The zone rewrites the served HTML, n
 ## Deployment
 
 Push to `main` → Cloudflare Pages deploys automatically. No build command. CI:
-- `.github/workflows/checks.yml` validates JSON, internal links, the no‑inline‑script rule and `data-cfasync="false"` on every `<script>`.
+- `.github/workflows/checks.yml` validates JSON, internal links, the no‑inline‑script rule and `data-cfasync="false"` on every `<script>`, and that the text colours of both themes, hover included, keep 4.5:1.
 - `smoke-test.yml` runs on push to `main`, daily, and on demand:
   - it waits for the deploy by hashing a changed static file; for an HTML-only push it waits until the page serves a line the push added (whole HTML can't be compared: the zone rewrites it);
   - then it checks the key routes, the CSP header, `/instagram` and `/pgp`, the 404, and `security.txt` expiry;
