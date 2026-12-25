@@ -83,7 +83,7 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
   The only inline `<script>` is the JSON‑LD data block, which never executes.
 - **CSP:** `script-src 'self'` plus Cloudflare Web Analytics and fotos' album notice (`fotos.lucafchala.com/destaque.js`). There are **no hashes to maintain**: every executable script is a file.
 - **CI** (GitHub Actions):
-  - `checks.yml` validates JSON, internal links, that no inline script or `on*=` handler would be blocked by the CSP, that the PT text in the markup matches the strings in `app.js`, and that every title keeps the full name (see [Being found by name](#being-found-by-name)).
+  - `checks.yml` validates JSON, internal links, that no inline script or `on*=` handler would be blocked by the CSP, that the PT text in the markup matches the strings in `app.js`, that the text colours of both themes keep 4.5:1 (hover included), and that every title keeps the full name (see [Being found by name](#being-found-by-name)).
   - `smoke-test.yml` runs on every push to `main` (after waiting until Cloudflare Pages serves the pushed version of a changed file), daily, and on demand. It requests the key routes and assets and checks:
     - the CSP header, with no `'unsafe-inline'` in `script-src`;
     - that `/instagram` and `/pgp` redirect correctly;
@@ -285,6 +285,7 @@ Set on `:root` (dark, the default) and overridden under `[data-theme="light"]`:
 | `--muted` | `#948a7c` | `#6b6152` | `#9a948c` | `#5f5852` | Secondary text, labels (≥ 4.5:1, WCAG AA) |
 | `--faint` | `#6a6358` | `#9a8f80` | — | — | Decorative only; too low‑contrast for text |
 | `--accent` | `#c08030` | `#8a5712` | `#c0a060` | `#8a6428` | Highlight, links, active state |
+| `--accent-hover` | `#d4913c` | `#75490e` | — | — | Links under the mouse. Moves away from the background (lighter on dark, darker on light): the old light value was paler than `--accent` and fell to 4.1:1 |
 | `--accent-dim` | `#6a4818` | `#c89050` | `#6b5a35` | `#c7a56d` | Borders and hovers only; not for text |
 
 The status service adds state colors (`--up`, `--degraded`, `--down`) for its badges.
