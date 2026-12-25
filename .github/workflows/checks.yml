@@ -148,6 +148,32 @@ jobs:
           console.log(`Titles keep the full name; ${n} PT strings match.`);
           JS
 
+      # The Back button brings a page back whole, without running its scripts again:
+      # one that doesn't listen keeps the old theme and language.
+      - name: Theme and language follow a choice made on another site
+        run: |
+          node - <<'JS'
+          const fs = require('fs'), vm = require('vm'), assert = require('assert');
+          const on = {}, add = (t, f) => { (on[t] ||= []).push(f); }, fire = (t, e = {}) => on[t].forEach((f) => f(e));
+          const meta = {}, root = { dataset: {}, classList: { add() {} } };
+          const document = { documentElement: root, hidden: false, cookie: 'lf_theme=dark', querySelector: () => meta, addEventListener: add };
+          vm.runInNewContext(fs.readFileSync('theme.js', 'utf8'), { document, window: {}, localStorage: { getItem: () => null }, addEventListener: add });
+          assert.equal(root.dataset.theme, 'dark');
+          document.cookie = 'lf_theme=light';
+          fire('pageshow', { persisted: true });
+          assert.equal(root.dataset.theme + meta.content, 'light#f4efe6');
+          document.cookie = 'lf_theme=dark';
+          fire('visibilitychange');
+          assert.equal(root.dataset.theme, 'dark');
+          document.cookie = '';
+          fire('visibilitychange');
+          assert.equal(root.dataset.theme, 'dark', 'no cookie changes nothing');
+          const app = fs.readFileSync('app.js', 'utf8');
+          assert.match(app, /'pageshow', \(e\) => \{ if \(e\.persisted\) followLang\(\)/);
+          assert.match(app, /'visibilitychange', \(\) => \{ if \(!document\.hidden\) followLang\(\)/);
+          console.log('Theme and language are read again when the page returns.');
+          JS
+
       # axe measures a page at rest: a hover colour that is too pale only shows under the mouse.
       - name: Text colours keep 4.5:1 in both themes, hover included
         run: |
