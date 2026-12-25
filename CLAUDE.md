@@ -17,6 +17,7 @@ privacidade/index.html  # Privacy notice for every *.lucafchala.com site, PT + E
 status/index.html   # Meta-refresh to status.lucafchala.com
 notice.css          # Styles shared by those two notice pages (same fonts/tokens, follows lf_theme)
 robots.txt, sitemap.xml, llms.txt, manifest.json, .well-known/
+824ae18acafda5c29ca670b0a7c4ce14.txt   # IndexNow key: public by design, proves to Bing that the notice comes from the site
 fonts/              # Self-hosted woff2: Cormorant Garamond + JetBrains Mono (homepage, 404) and Inter (notice pages) — latin, variable, OFL
 favicon.svg, icon.svg, icon-*.png, apple-touch-icon.png, og.png, og.svg
 todo.md             # Open follow-ups (also tracked as GitHub issues)
@@ -86,6 +87,7 @@ Push to `main` → Cloudflare Pages deploys automatically. No build command. CI:
 - `.github/workflows/checks.yml` validates JSON, internal links, the no‑inline‑script rule and `data-cfasync="false"` on every `<script>`.
 - `smoke-test.yml` runs on push to `main`, daily, and on demand:
   - it waits for the deploy by hashing a changed static file; for an HTML-only push it waits until the page serves a line the push added (whole HTML can't be compared: the zone rewrites it);
-  - then it checks the key routes, the CSP header, `/instagram` and `/pgp`, the 404, and `security.txt` expiry.
+  - then it checks the key routes, the CSP header, `/instagram` and `/pgp`, the 404, and `security.txt` expiry;
+  - after a push that changed a page it tells Bing and the others (IndexNow). The key file at the root (`824ae18acafda5c29ca670b0a7c4ce14.txt`) is public by design: don't delete it as a leaked secret.
 - `copies.yml` runs monthly and on demand. It compares the files copied between repos (`theme.js`, `destaque-servidor.js`, the PGP key, the `security.txt` date) and turns red when they differ. The fix is to finish the change in the other repos, not to edit the check.
 - `checks.yml` runs monthly too, so an expiring `security.txt` turns CI red. Renew it here, in proof, status and portal_radio together (same `Expires`).

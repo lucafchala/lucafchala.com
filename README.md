@@ -90,6 +90,8 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
     - that an unknown path is the generated 404;
     - that `security.txt` has at least 30 days left.
 
+    After a push that changed a page it also tells Bing and the others through [IndexNow](https://www.indexnow.org) (see [Being found by name](#being-found-by-name)).
+
     It used to trigger on `deployment_status`, which Pages never sends, so it never ran.
   - `checks.yml` also runs monthly: its `security.txt` step fails when `Expires` is less than 30 days away. The same step exists in proof.lucafchala.com, status.lucafchala.com and portal_radio; renew all four together.
   - `copies.yml` runs monthly and compares the files copied between repos (`theme.js`, `destaque-servidor.js`, the PGP key, the `security.txt` date).
@@ -175,6 +177,7 @@ People look for *Luca Ferriani Chala*, parts of it (*Luca Chala*, *Luca F. Chala
 - **Structured data:** `WebSite` (site name, with the full name and the handle in `alternateName`) and `ProfilePage` → `Person`, whose `@id` is `https://lucafchala.com/#person`, with the full name in `name` and the short forms and the handle in `alternateName`. keys, fotos and radio use the same `@id`, so search engines join the sites into one person. Bump `dateModified` (and `lastmod` in `sitemap.xml`) when the content changes, not on every deploy.
 - **No language URL.** The page is one address that changes language in place; Google may index only one of the two. The owner's name is the same in both, so a separate `/en/` isn't worth a second copy.
 
+- **Bing hears about it from us.** `smoke-test.yml` sends the sitemap's addresses to IndexNow when a page changes. Bing, Yandex and others take part, and DuckDuckGo and Yahoo search through Bing. The key is `824ae18acafda5c29ca670b0a7c4ce14.txt`, at the root: public by design, and the same one fotos uses. Google doesn't take part; for it there's `sitemap.xml` and Search Console. Cloudflare's Crawler Hints doesn't replace this: it only reports pages that go through the cache, and these don't.
 - **Not in pull requests or issues.** Their pages on GitHub compete with the sites: on 2026‑12‑24 a search for the full name (not on Google) returned two pull requests called "SEO: …" and none of the sites. In every public repo, write "the full name" there instead of spelling it out. READMEs, titles and the code keep it.
 
 Position and timing are up to the search engine: a new title takes from days to weeks to show.

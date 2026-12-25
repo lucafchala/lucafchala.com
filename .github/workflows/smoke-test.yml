@@ -19,6 +19,7 @@ concurrency:
 
 env:
   BASE_URL: https://lucafchala.com
+  INDEXNOW_KEY: 824ae18acafda5c29ca670b0a7c4ce14
 
 jobs:
   smoke-test:
@@ -78,7 +79,7 @@ jobs:
 
       - name: Key routes answer 200
         run: |
-          paths="/ /privacidade/ /style.css /app.js /theme.js /404.js /status/ /sitemap.xml /robots.txt /llms.txt /manifest.json /.well-known/security.txt /.well-known/gpc.json"
+          paths="/ /privacidade/ /style.css /app.js /theme.js /404.js /status/ /sitemap.xml /robots.txt /llms.txt /manifest.json /.well-known/security.txt /.well-known/gpc.json /$INDEXNOW_KEY.txt"
           fail=0
           for path in $paths; do
             code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' -L "$BASE_URL$path")
@@ -110,3 +111,21 @@ jobs:
           left=$(( ( $(date -d "$exp" +%s) - $(date +%s) ) / 86400 ))
           echo "Expires $exp ($left days left)"
           [ "$left" -ge 30 ] || { echo "FAIL: renew .well-known/security.txt (lucafchala.com, proof, status and portal_radio)"; exit 1; }
+
+      # IndexNow (https://www.indexnow.org): Bing, Yandex, Seznam, Naver and Yep take a notice when a page changes,
+      # and DuckDuckGo and Yahoo search through Bing. Google doesn't take part; it reads the sitemap. Cloudflare's
+      # Crawler Hints would send nothing: it only reports pages that go through the cache, and these are DYNAMIC.
+      # The key is public by design: the file at the root proves the notice comes from the site (fotos uses the same).
+      - name: Tell the search engines when a page changed
+        if: github.event_name != 'schedule'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -z "$(git diff --name-only "$BEFORE" HEAD -- index.html app.js privacidade/index.html "$INDEXNOW_KEY.txt" 2>/dev/null)" ]; then
+            echo "No page changed."
+            exit 0
+          fi
+          body=$(python3 -c 'import json, os, re; print(json.dumps({"host": "lucafchala.com", "key": os.environ["INDEXNOW_KEY"], "urlList": re.findall("<loc>(.*?)</loc>", open("sitemap.xml").read())}))')
+          code=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data "$body" "${INDEXNOW_URL:-https://api.indexnow.org/indexnow}") || true
+          # A lost notice only delays the search engines and the site is fine, so it doesn't turn the run red.
+          case "$code" in 200|202) echo "Told ($code): $body" ;; *) echo "::warning::IndexNow answered $code" ;; esac
