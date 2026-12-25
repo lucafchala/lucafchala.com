@@ -175,6 +175,8 @@ People look for *Luca Ferriani Chala*, parts of it (*Luca Chala*, *Luca F. Chala
 - **Structured data:** `WebSite` (site name, with the full name and the handle in `alternateName`) and `ProfilePage` → `Person`, whose `@id` is `https://lucafchala.com/#person`, with the full name in `name` and the short forms and the handle in `alternateName`. keys, fotos and radio use the same `@id`, so search engines join the sites into one person. Bump `dateModified` (and `lastmod` in `sitemap.xml`) when the content changes, not on every deploy.
 - **No language URL.** The page is one address that changes language in place; Google may index only one of the two. The owner's name is the same in both, so a separate `/en/` isn't worth a second copy.
 
+- **Not in pull requests or issues.** Their pages on GitHub compete with the sites: on 2026‑12‑24 a search for the full name (not on Google) returned two pull requests called "SEO: …" and none of the sites. In every public repo, write "the full name" there instead of spelling it out. READMEs, titles and the code keep it.
+
 Position and timing are up to the search engine: a new title takes from days to weeks to show.
 
 ### `privacidade/index.html`
