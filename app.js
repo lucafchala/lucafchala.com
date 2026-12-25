@@ -311,6 +311,14 @@
     $('#btn-pt').addEventListener('click', () => setLang('pt', true));
     $('#btn-en').addEventListener('click', () => setLang('en', true));
     $('#btn-theme').addEventListener('click', toggleTheme);
+    // Back button or another tab: follow a language chosen meanwhile on a sibling
+    // site. Same reason as in theme.js, which does it for the theme.
+    const followLang = () => {
+        const m = document.cookie.match(/(?:^|; )lf_lang=(pt|en)/);
+        if (m && m[1] !== root.dataset.lang) setLang(m[1], true);
+    };
+    window.addEventListener('pageshow', (e) => { if (e.persisted) followLang(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) followLang(); });
 
     // ── Command palette ──
     const palette = (function () {

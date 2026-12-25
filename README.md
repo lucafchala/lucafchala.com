@@ -294,6 +294,7 @@ The status service adds state colors (`--up`, `--degraded`, `--down`) for its ba
 
 - **Canvas:** text at 14–15 px with `line-height` 1.6–1.75, one centered column of 680–760 px, wider side padding only from tablet up. **Mobile‑first**: the Samsung S26 Ultra is the primary device.
 - **Theme before first paint:** a synchronous `/theme.js` in `<head>` reads the `lf_theme` cookie, then `localStorage`, then `prefers-color-scheme`. Mark every `<script>` `data-cfasync="false"` so Cloudflare Rocket Loader doesn't defer it.
+- **A choice follows you back:** a page can return to the screen without running anything again, kept whole by the browser (Back button) or in a tab left open. On `pageshow` with `persisted` and on `visibilitychange`, each site reads the `lf_theme` / `lf_lang` cookies again and applies what changed. Here: `theme.js` (theme) and `app.js` (language). The others: `theme.js` in keys, pays and paste, `tema.js` + `app.js` in status, `GEN_PREFS_JS` in dash (its panel, url and every 404).
 - **Corners:** 8 px on cards and fields, 6 px on small buttons. No grain texture on any page.
 - **Entrance animation:** `rise` — `translateY(18px)` → settled — at `0.9s cubic-bezier(0.16,1,0.3,1)`, staggered. The homepage uses one short rise (12 px, 0.8 s) for header, content and footer. **Position only, never `opacity: 0`:** the text has to be readable in the first frame. The fade kept the main text off a slow phone for 0.1 to 1.5 s, depending on the site (measured on 2026‑12‑24).
 - **Accessibility baseline** on every site:

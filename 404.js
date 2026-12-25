@@ -18,7 +18,13 @@ document.querySelectorAll('[data-lang-btn]').forEach(function(b){b.setAttribute(
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=theme==='light'?'#f0ece8':'#0a0a0a'}
 function wirePrefs(T,after){applyI18n(T);
 document.querySelectorAll('[data-lang-btn]').forEach(function(b){b.addEventListener('click',function(){lang=b.getAttribute('data-lang-btn');d.dataset.lang=lang;setPref('lang',lang);applyI18n(T);if(after)after()})});
-var tb=document.getElementById('btn-theme');if(tb)tb.addEventListener('click',function(){theme=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=theme;setPref('theme',theme);applyI18n(T)})}
+var tb=document.getElementById('btn-theme');if(tb)tb.addEventListener('click',function(){theme=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=theme;setPref('theme',theme);applyI18n(T)});
+/* Back button or a tab left open: the page returns as it was. Follow a choice made meanwhile on a sibling site. */
+function follow(){var t=ck('lf_theme'),l=ck('lf_lang');
+if((t==='light'||t==='dark')&&t!==theme){theme=t;d.dataset.theme=t;applyI18n(T)}
+if((l==='pt'||l==='en')&&l!==lang){lang=l;d.dataset.lang=l;applyI18n(T);if(after)after()}}
+addEventListener('pageshow',function(e){if(e.persisted)follow()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)follow()})}
 var T={
 pt:{skip:'Pular para o conteúdo',prefs:'Preferências',theme:'Alternar tema',toast_title:'Link inválido',toast_pre:'Você abriu',eyebrow:'Erro 404',heading:'Esse link<br><em>não existe.</em>',body:'O atalho que você tentou acessar não está cadastrado. Pode ser que ele tenha mudado, sido removido, ou simplesmente nunca existido.',body_slug:'Ele pode ter mudado ou sido removido. Confira também se não há um erro de digitação.',suggest:'Você quis dizer',all:'Ver todos os links',back:'← Voltar',hint:'Procurando algum link específico? Consulte a lista em <a href="https://url.lucafchala.com/">url.lucafchala.com</a> ou escreva para <a href="mailto:suporte@lucafchala.com">suporte@lucafchala.com</a>.',title:'Link não encontrado — lucafchala.com'},
 en:{skip:'Skip to content',prefs:'Preferences',theme:'Toggle theme',toast_title:'Invalid link',toast_pre:'You opened',eyebrow:'Error 404',heading:'This link<br><em>doesn’t exist.</em>',body:'The short link you tried to open isn’t registered. It may have changed, been removed, or never existed.',body_slug:'It may have changed or been removed. Check for a typo, too.',suggest:'Did you mean',all:'See all links',back:'← Back',hint:'Looking for a specific link? Browse the list at <a href="https://url.lucafchala.com/">url.lucafchala.com</a> or write to <a href="mailto:suporte@lucafchala.com">suporte@lucafchala.com</a>.',title:'Link not found — lucafchala.com'}
