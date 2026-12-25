@@ -45,6 +45,10 @@ jobs:
           def pgp_paste(text):
               return next(p['content'] for p in json.loads(text)['pastes'] if p.get('type') == 'pgp')
 
+          # LinkedIn and WhatsApp keep a card by its URL: a page left on the old `v` keeps showing the old image.
+          def card(text):
+              return ' '.join(sorted(set(re.findall(r'og\.png\?v=[\w-]+', text))))
+
           same = lambda text: text
           groups = {
               'theme.js (shared theme and language)': [
@@ -57,6 +61,11 @@ jobs:
                   ('paste.lucafchala.com', 'pastes.json', pgp_paste)],
               'security.txt Expires': [
                   (r, '.well-known/security.txt', expires) for r in ('lucafchala.com', 'proof.lucafchala.com', 'status.lucafchala.com', 'portal_radio')],
+              'og.png?v= (share image)': [
+                  *((r, 'index.html', card) for r in ('lucafchala.com', 'keys.lucafchala.com', 'proof.lucafchala.com', 'paste.lucafchala.com',
+                                                      'status.lucafchala.com', 'url.lucafchala.com', 'dash.lucafchala.com', 'portal_radio')),
+                  ('lucafchala.com', 'privacidade/index.html', card),
+                  ('portal_radio', 'pu2xik/index.html', card)],
           }
 
           failed = False

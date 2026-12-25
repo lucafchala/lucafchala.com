@@ -94,7 +94,7 @@ Every push triggers that repo's own Cloudflare deploy. Editing a short link in `
 
     It used to trigger on `deployment_status`, which Pages never sends, so it never ran.
   - `checks.yml` also runs monthly: its `security.txt` step fails when `Expires` is less than 30 days away. The same step exists in proof.lucafchala.com, status.lucafchala.com and portal_radio; renew all four together.
-  - `copies.yml` runs monthly and compares the files copied between repos (`theme.js`, `destaque-servidor.js`, the PGP key, the `security.txt` date).
+  - `copies.yml` runs monthly and compares the files copied between repos (`theme.js`, `destaque-servidor.js`, the PGP key, the `security.txt` date, the share image's `?v=`).
 - **Consumes:** fotos' `/api/recentes` (recent galleries) and `/destaque.js` (album notice). Nothing third‑party besides Web Analytics. Fonts are self‑hosted in `fonts/`. Cloudflare Web Analytics is a **manual snippet in `index.html`** (home only; the zone's automatic injection is off), allowed by the CSP.
 - **Exposes:** the landing page (`/`), the privacy notice for the whole ecosystem (`/privacidade/`), the short links in `_redirects` (e.g. `/instagram`, `/pgp`), the `/status` redirect, and the shared `404`.
 
