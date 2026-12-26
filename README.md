@@ -302,6 +302,7 @@ The status service adds state colors (`--up`, `--degraded`, `--down`) for its ba
   - `:focus-visible` outline in `--accent`;
   - `prefers-reduced-motion` disables animations;
   - tap targets ≥ 24 px;
+  - text fields at 16 px on touch screens (`@media (pointer: coarse)`): with smaller text, Safari on the iPhone zooms the whole page in when the field is tapped, and it stays zoomed;
   - `aria-pressed` on the PT/EN buttons and an `aria-label` on ◐;
   - an `aria-live` region for "copiado!"-style feedback;
   - a skip link.
